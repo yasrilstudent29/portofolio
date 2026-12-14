@@ -1,0 +1,708 @@
+/* =========================================
+   CONTACT — TEMA TERANG (gaya referensi)
+   Ukuran memakai vw dengan batas min / max, jadi proporsinya
+   sama dengan referensi di layar lebar dan tetap rapi di layar kecil.
+========================================= */
+
+/* Spesifisitas tinggi + !important supaya menang atas
+   ".portfolio-shell .contact { background: transparent !important }" di App.css */
+.portfolio-shell .contact.contact--light {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100svh;
+
+  padding: clamp(6.5rem, 16vh, 9.5rem) 0 clamp(4rem, 9vh, 7rem);
+
+  overflow: hidden;
+
+  background: #f7f8f5 !important;
+  color: #11151d;
+}
+
+/* Pola topografi (sama dengan section terang lain) */
+.contact--light::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  opacity: 0.14;
+
+  background-image:
+    repeating-radial-gradient(
+      ellipse 70% 55% at 18% 24%,
+      transparent 0 32px,
+      rgba(47, 56, 68, 0.48) 33px 34px,
+      transparent 35px 56px
+    ),
+    repeating-radial-gradient(
+      ellipse 65% 55% at 85% 72%,
+      transparent 0 40px,
+      rgba(47, 56, 68, 0.35) 41px 42px,
+      transparent 43px 68px
+    );
+
+  pointer-events: none;
+}
+
+.contact__container {
+  position: relative;
+  z-index: 1;
+
+  width: min(1500px, calc(100% - clamp(32px, 6vw, 96px)));
+  margin-inline: auto;
+}
+
+.contact__header {
+  margin-bottom: clamp(1.6rem, 3.4vw, 4rem);
+
+  text-align: center;
+}
+
+.contact__header h2 {
+  margin: 0;
+
+  color: #0a0d14;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 5.6rem);
+  font-weight: 800;
+
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* =========================================
+   LAYOUT DUA KARTU (kiri sempit, kanan lebar)
+========================================= */
+
+.contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  align-items: start;
+  gap: clamp(1.2rem, 2.5vw, 3rem);
+}
+
+.contact__card {
+  min-width: 0;
+
+  padding: clamp(1.4rem, 3.1vw, 3.75rem);
+
+  border: 1px solid rgba(29, 39, 52, 0.05);
+  border-radius: clamp(22px, 1.9vw, 36px);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 30px 70px rgba(27, 36, 49, 0.1),
+    0 6px 18px rgba(27, 36, 49, 0.05);
+}
+
+/* =========================================
+   KARTU KIRI
+========================================= */
+
+.contact__heading-blue {
+  margin: 0 0 clamp(0.5rem, 0.9vw, 1rem);
+
+  color: #2f62ea;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 2.6vw, 3.1rem);
+  font-weight: 800;
+
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.contact__lead {
+  margin: 0 0 clamp(1.4rem, 2.2vw, 2.6rem);
+
+  color: #3d4552;
+
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 1.6vw, 1.9rem);
+}
+
+.contact__field {
+  position: relative;
+
+  display: block;
+}
+
+.contact__field > svg {
+  position: absolute;
+
+  top: 50%;
+  left: clamp(1rem, 1.5vw, 1.75rem);
+
+  color: #4a525e;
+
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.contact__field--area > svg {
+  top: clamp(1.5rem, 2.2vw, 2.6rem);
+
+  transform: translateY(-50%);
+}
+
+.contact__field input,
+.contact__field textarea,
+.contact__input {
+  width: 100%;
+
+  border: 1.5px solid transparent;
+  border-radius: clamp(16px, 1.35vw, 26px);
+
+  background: #f5f5f6;
+  color: #11151d;
+
+  font-family: inherit;
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact__field input {
+  height: clamp(58px, 4.5vw, 88px);
+
+  padding: 0 1.2rem 0 clamp(3.2rem, 4.6vw, 5.4rem);
+}
+
+.contact__field textarea {
+  min-height: clamp(150px, 10.5vw, 210px);
+
+  padding: clamp(1rem, 1.5vw, 1.8rem) 1.2rem clamp(1rem, 1.5vw, 1.8rem)
+    clamp(3.2rem, 4.6vw, 5.4rem);
+
+  resize: vertical;
+}
+
+.contact__field input::placeholder,
+.contact__field textarea::placeholder,
+.contact__input::placeholder {
+  color: #6b727d;
+}
+
+.contact__field input:focus,
+.contact__field textarea:focus,
+.contact__input:focus {
+  outline: none;
+
+  border-color: #2f62ea;
+  background: #ffffff;
+
+  box-shadow: 0 0 0 4px rgba(47, 98, 234, 0.12);
+}
+
+.contact__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+
+  min-height: clamp(58px, 4.5vw, 88px);
+  margin-top: 0.2rem;
+  padding: 0 1.5rem;
+
+  border: none;
+  border-radius: clamp(16px, 1.35vw, 26px);
+
+  background: #2f62ea;
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.contact__submit:hover {
+  transform: translateY(-3px);
+
+  background: #2555d4;
+
+  box-shadow: 0 14px 26px rgba(47, 98, 234, 0.34);
+}
+
+.contact__submit:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.contact__submit:focus-visible,
+.contact__upload:focus-visible,
+.contact__social:focus-visible {
+  outline: 3px solid rgba(47, 98, 234, 0.4);
+  outline-offset: 3px;
+}
+
+.contact__sent {
+  margin: 0;
+
+  color: #2f62ea;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.contact__divider {
+  height: 1px;
+
+  margin: clamp(1.8rem, 2.6vw, 3.2rem) 0;
+
+  background: rgba(29, 39, 52, 0.09);
+}
+
+.contact__find-title {
+  margin: 0 0 clamp(0.3rem, 0.6vw, 0.8rem);
+
+  color: #0a0d14;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.5rem, 1.75vw, 2.1rem);
+  font-weight: 800;
+}
+
+/* ---------- Find Me ---------- */
+
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.contact__socials li + li {
+  border-top: 1px solid rgba(29, 39, 52, 0.08);
+}
+
+.contact__social {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1vw, 1.2rem);
+
+  padding: clamp(0.8rem, 1.1vw, 1.3rem) 0.2rem;
+
+  color: inherit;
+  text-decoration: none;
+
+  transition: padding 0.3s ease;
+}
+
+.contact__social:hover {
+  padding-inline: 0.6rem;
+}
+
+.contact__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(46px, 3.15vw, 62px);
+  height: clamp(46px, 3.15vw, 62px);
+}
+
+.contact__badge > svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.contact__social-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+
+  min-width: 0;
+}
+
+.contact__social-label {
+  color: #0a0d14;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 1.15vw, 1.4rem);
+  font-weight: 700;
+
+  line-height: 1.25;
+}
+
+.contact__social-handle {
+  overflow: hidden;
+
+  color: #5f6773;
+
+  font-size: clamp(0.85rem, 0.95vw, 1.15rem);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__social-arrow {
+  flex: none;
+
+  color: #8b929b;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.contact__social:hover .contact__social-arrow {
+  color: #2f62ea;
+
+  transform: translate(3px, -3px);
+}
+
+/* ---------- Foto di bawah Find Me ---------- */
+
+.contact__photo {
+  aspect-ratio: 4 / 3;
+
+  margin: clamp(1.6rem, 2.4vw, 2.9rem) 0 0;
+
+  overflow: hidden;
+
+  border-radius: clamp(18px, 1.5vw, 28px);
+
+  background: #e7ebf0;
+
+  box-shadow: 0 10px 28px rgba(27, 36, 49, 0.12);
+}
+
+.contact__photo > img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+}
+
+.contact__photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+
+  width: 100%;
+  height: 100%;
+
+  color: #7d8896;
+
+  font-size: 0.8rem;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(50, 101, 233, 0.12),
+      transparent 65%
+    ),
+    #e9edf1;
+}
+
+/* =========================================
+   KARTU KANAN — KOMENTAR
+========================================= */
+
+.contact__comments-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1vw, 1.2rem);
+
+  margin-bottom: clamp(1.2rem, 1.9vw, 2.2rem);
+  padding-bottom: clamp(1rem, 1.9vw, 2.2rem);
+
+  border-bottom: 1px solid rgba(29, 39, 52, 0.09);
+}
+
+.contact__comments-head--list {
+  margin-bottom: 0.3rem;
+}
+
+.contact__comments-head h3 {
+  margin: 0;
+
+  color: #0a0d14;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.35rem, 1.7vw, 2.05rem);
+  font-weight: 800;
+}
+
+.contact__count {
+  color: #2f62ea;
+}
+
+.contact__icon-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(46px, 3.45vw, 68px);
+  height: clamp(46px, 3.45vw, 68px);
+
+  border-radius: clamp(13px, 0.95vw, 18px);
+
+  background: #eef4ff;
+  color: #2f62ea;
+}
+
+.contact__comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 0.8vw, 0.9rem);
+}
+
+.contact__label {
+  margin-top: clamp(0.3rem, 0.6vw, 0.7rem);
+
+  color: #0a0d14;
+
+  font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+  font-weight: 700;
+}
+
+.contact__label small {
+  color: #6a7280;
+
+  font-size: 0.92em;
+  font-weight: 400;
+}
+
+.contact__input {
+  height: clamp(54px, 4.2vw, 82px);
+
+  padding: 0 clamp(1rem, 1.2vw, 1.5rem);
+}
+
+.contact__input--area {
+  height: auto;
+  min-height: clamp(130px, 9.5vw, 190px);
+
+  padding-top: clamp(0.9rem, 1.2vw, 1.5rem);
+  padding-bottom: clamp(0.9rem, 1.2vw, 1.5rem);
+
+  resize: vertical;
+}
+
+/* Input file asli disembunyikan, diganti tombol */
+.contact__file {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact__upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+
+  min-height: clamp(54px, 4.2vw, 82px);
+  padding: 0 1rem;
+
+  border: 1.5px dashed rgba(29, 39, 52, 0.25);
+  border-radius: clamp(16px, 1.35vw, 26px);
+
+  background: #f5f5f6;
+  color: #11151d;
+
+  font-family: inherit;
+  font-size: clamp(1rem, 1.2vw, 1.45rem);
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.contact__upload:hover {
+  border-color: #2f62ea;
+  background: rgba(47, 98, 234, 0.05);
+}
+
+.contact__error {
+  margin: 0;
+
+  color: #c62828;
+
+  font-size: 0.9rem;
+}
+
+/* ---------- Daftar komentar (bisa di-scroll di dalam kartu) ---------- */
+
+.contact__comment-list {
+  max-height: clamp(380px, 38vw, 740px);
+
+  margin: 0;
+  padding: 0 clamp(6px, 0.7vw, 12px) 0 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  list-style: none;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 39, 52, 0.22) transparent;
+}
+
+.contact__comment {
+  display: flex;
+  gap: clamp(0.8rem, 1vw, 1.2rem);
+
+  padding: clamp(1rem, 1.2vw, 1.4rem) 0;
+}
+
+.contact__comment + .contact__comment {
+  border-top: 1px solid rgba(29, 39, 52, 0.08);
+}
+
+.contact__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(42px, 2.8vw, 56px);
+  height: clamp(42px, 2.8vw, 56px);
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background: #ececee;
+  color: #3d4552;
+}
+
+.contact__avatar > svg {
+  width: 62%;
+  height: 62%;
+}
+
+.contact__avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.contact__comment-body {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.contact__comment-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.contact__comment-top strong {
+  overflow: hidden;
+
+  color: #0a0d14;
+
+  font-size: clamp(1rem, 1.15vw, 1.4rem);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__comment-top time {
+  flex: none;
+
+  color: #6a7280;
+
+  font-size: clamp(0.82rem, 0.9vw, 1.1rem);
+}
+
+.contact__comment-body p {
+  margin: 0.25rem 0 0;
+
+  color: #3d4552;
+
+  font-size: clamp(0.95rem, 1.1vw, 1.3rem);
+  line-height: 1.55;
+
+  overflow-wrap: anywhere;
+}
+
+.contact__empty {
+  padding: 2rem 0;
+
+  color: #8b929b;
+
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 960px) {
+  .contact__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact__container {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__submit,
+  .contact__social,
+  .contact__social-arrow,
+  .contact__upload {
+    transition: none;
+  }
+}
+.portfolio-shell .contact--light .contact__card {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}

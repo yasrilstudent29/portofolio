@@ -1,0 +1,49 @@
+:root {
+  /* Core Palette */
+  --bg-deep: #080b12;
+  --bg-elevated: #0c1017;
+  --bg-surface: #111621;
+  --bg-surface-hover: #161c29;
+
+  --text-primary: #f3f4ee;
+  --text-secondary: #92999a;
+  --text-muted: #656c70;
+
+  --accent-sage: #c3d6a6;
+  --accent-sage-soft: rgba(195, 214, 166, 0.14);
+  --accent-sage-border: rgba(195, 214, 166, 0.34);
+
+  --border-hairline: rgba(243, 244, 238, 0.1);
+  --border-subtle: rgba(243, 244, 238, 0.06);
+  --border-strong: rgba(243, 244, 238, 0.22);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3.4rem, 12.5vw, 12.5rem);
+  --text-h1: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.85rem, 3.6vw, 3.25rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.65rem);
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.3rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Layout & Spacing */
+  --container-max: 1340px;
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --section-space: clamp(5rem, 10vw, 9.5rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 220ms var(--ease-editorial);
+  --transition-base: 420ms var(--ease-editorial);
+  --transition-slow: 680ms var(--ease-editorial);
+
+  /* Layering */
+  --z-nav: 80;
+  --z-drawer: 90;
+  --z-skip: 120;
+}

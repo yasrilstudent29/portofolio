@@ -1,0 +1,792 @@
+/* ==============================
+   EDUCATION & EXPERIENCE
+============================== */
+
+.journey {
+  position: relative;
+  isolation: isolate;
+
+  padding-top: clamp(4rem, 8vh, 7rem);
+  padding-bottom: clamp(6rem, 10vh, 9rem);
+
+  background: transparent !important;
+  color: #f3f4ee;
+  overflow: hidden;
+}
+
+.journey__container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==============================
+   TWO COLUMN LAYOUT
+============================== */
+
+.journey__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.journey__column {
+  min-width: 0;
+}
+
+.journey__column-heading {
+  margin-bottom: 2.3rem;
+}
+
+.journey__column-heading h2 {
+  margin: 0;
+
+  color: #f5f5fa;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.8rem, 2.5vw, 2.35rem);
+  font-weight: 700;
+
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+/* ==============================
+   SCROLLABLE TIMELINE BOX
+============================== */
+
+.journey__scroll-box {
+  position: relative;
+
+  height: clamp(350px, 57vh, 480px);
+  max-height: 480px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 12px 15px 22px 5px;
+
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 12px;
+
+  background: rgba(5, 8, 15, 0.12);
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(195, 214, 166, 0.35) transparent;
+
+  transition: border-color 0.25s ease;
+}
+
+.journey__scroll-box:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.journey__scroll-box:focus-visible {
+  outline: 2px solid rgba(195, 214, 166, 0.55);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar for Chrome / Edge */
+
+.journey__scroll-box::-webkit-scrollbar {
+  width: 5px;
+}
+
+.journey__scroll-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.journey__scroll-box::-webkit-scrollbar-thumb {
+  background: rgba(195, 214, 166, 0.3);
+  border-radius: 10px;
+}
+
+.journey__scroll-box::-webkit-scrollbar-thumb:hover {
+  background: rgba(195, 214, 166, 0.6);
+}
+
+/* ==============================
+   TIMELINE STRUCTURE
+============================== */
+
+.journey__timeline {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2rem;
+
+  padding: 5px 5px 15px 0;
+}
+
+/* Vertical connector line */
+
+.journey__timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 24px;
+  bottom: 30px;
+  left: 19px;
+
+  width: 1px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.045)
+  );
+
+  pointer-events: none;
+}
+
+/* ==============================
+   TIMELINE ITEM
+============================== */
+
+.journey__item {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+
+  gap: 0.9rem;
+
+  min-width: 0;
+  padding: 3px 4px 22px 0;
+
+  border-bottom: 1px solid transparent;
+
+  opacity: 0.52;
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    opacity 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+/* Hover / focus highlight */
+
+.journey__item:hover,
+.journey__item:focus,
+.journey__item:focus-visible,
+.journey__item:focus-within,
+.journey__item:active {
+  opacity: 1;
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+/* ==============================
+   NUMBER MARKER
+============================== */
+
+.journey__marker-column {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.journey__marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+
+  background: #10131d;
+  color: rgba(255, 255, 255, 0.6);
+
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+
+.journey__item:hover .journey__marker,
+.journey__item:focus .journey__marker,
+.journey__item:focus-visible .journey__marker,
+.journey__item:focus-within .journey__marker,
+.journey__item:active .journey__marker {
+  background: #f7f7fa;
+  border-color: #ffffff;
+
+  color: #10131d;
+
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.07),
+    0 0 20px rgba(255, 255, 255, 0.16);
+
+  transform: scale(1.04);
+}
+
+/* ==============================
+   CONTENT
+============================== */
+
+.journey__content {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+/* ==============================
+   LOGO + INSTITUTION + PERIOD
+============================== */
+
+.journey__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+}
+
+.journey__institution {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  min-width: 0;
+}
+
+.journey__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  padding: 6px;
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.045);
+  color: #c3d6a6;
+
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s ease;
+}
+
+.journey__logo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.journey__item:hover .journey__logo,
+.journey__item:focus .journey__logo,
+.journey__item:focus-within .journey__logo {
+  border-color: rgba(195, 214, 166, 0.42);
+  background: rgba(195, 214, 166, 0.08);
+  transform: translateY(-2px);
+}
+
+.journey__organization {
+  min-width: 0;
+  margin: 0;
+
+  color: #f5f5fa;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+
+  overflow-wrap: anywhere;
+
+  transition: color 0.28s ease;
+}
+
+.journey__period {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 0.36rem 0.75rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.035);
+  color: #bfc0ce;
+
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+
+  line-height: 1.3;
+  white-space: nowrap;
+
+  transition:
+    color 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+/* ==============================
+   ROLE / DEGREE
+============================== */
+
+.journey__role {
+  margin: 0 0 0.5rem;
+
+  color: rgba(245, 245, 250, 0.76);
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+
+  transition:
+    color 0.28s ease,
+    text-shadow 0.28s ease;
+}
+
+/* ==============================
+   LOCATION
+============================== */
+
+.journey__location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  margin: 0.45rem 0 0;
+
+  color: rgba(243, 244, 238, 0.45);
+
+  font-size: 0.76rem;
+  line-height: 1.5;
+
+  transition: color 0.28s ease;
+}
+
+/* ==============================
+   SUMMARY
+============================== */
+
+.journey__summary {
+  max-width: 55ch;
+
+  margin: 0.8rem 0 0;
+
+  color: rgba(243, 244, 238, 0.48);
+
+  font-size: 0.84rem;
+  line-height: 1.7;
+
+  transition: color 0.28s ease;
+}
+
+/* ==============================
+   HIGHLIGHTS
+============================== */
+
+.journey__highlights {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.5rem;
+
+  margin: 0.9rem 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.journey__highlights li {
+  position: relative;
+
+  padding-left: 0.95rem;
+
+  color: rgba(243, 244, 238, 0.46);
+
+  font-size: 0.79rem;
+  line-height: 1.6;
+
+  transition: color 0.28s ease;
+}
+
+.journey__highlights li::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: #c3d6a6;
+
+  opacity: 0.55;
+  transition: opacity 0.28s ease;
+}
+
+/* ==============================
+   HOVER / FOCUS — TEXT LIGHTING
+============================== */
+
+.journey__item:hover .journey__organization,
+.journey__item:focus .journey__organization,
+.journey__item:focus-visible .journey__organization {
+  color: #ffffff;
+}
+
+.journey__item:hover .journey__role,
+.journey__item:focus .journey__role,
+.journey__item:focus-visible .journey__role {
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+.journey__item:hover .journey__period,
+.journey__item:focus .journey__period,
+.journey__item:focus-visible .journey__period {
+  color: #f3f4ee;
+  border-color: rgba(195, 214, 166, 0.3);
+  background: rgba(195, 214, 166, 0.07);
+}
+
+.journey__item:hover .journey__location,
+.journey__item:focus .journey__location,
+.journey__item:focus-visible .journey__location,
+.journey__item:hover .journey__summary,
+.journey__item:focus .journey__summary,
+.journey__item:focus-visible .journey__summary,
+.journey__item:hover .journey__highlights li,
+.journey__item:focus .journey__highlights li,
+.journey__item:focus-visible .journey__highlights li {
+  color: rgba(243, 244, 238, 0.9);
+}
+
+.journey__item:hover .journey__highlights li::before,
+.journey__item:focus .journey__highlights li::before,
+.journey__item:focus-visible .journey__highlights li::before {
+  opacity: 1;
+}
+
+/* Empty state */
+
+.journey__empty {
+  min-height: 350px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1.5rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+
+  color: rgba(243, 244, 238, 0.5);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 900px) {
+  .journey__grid {
+    gap: 2rem;
+  }
+
+  .journey__scroll-box {
+    height: 430px;
+  }
+
+  .journey__top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .journey__period {
+    margin-left: 0;
+  }
+
+  .journey__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .journey__column-heading h2 {
+    font-size: 1.9rem;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 680px) {
+  .journey {
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+  }
+
+  .journey__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .journey__column-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .journey__column-heading h2 {
+    font-size: 2.3rem;
+  }
+
+  .journey__scroll-box {
+    height: 420px;
+    max-height: 55svh;
+    min-height: 340px;
+
+    padding: 12px 10px 15px 5px;
+  }
+
+  .journey__timeline {
+    gap: 1.7rem;
+  }
+
+  .journey__item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .journey__timeline::before {
+    left: 18px;
+  }
+
+  .journey__marker {
+    width: 36px;
+    height: 36px;
+  }
+
+  .journey__top {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .journey__institution {
+    flex: 1 1 100%;
+  }
+
+  .journey__period {
+    margin-left: 0;
+  }
+
+  .journey__organization {
+    font-size: 0.95rem;
+  }
+
+  .journey__role {
+    font-size: 1.1rem;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__item,
+  .journey__marker,
+  .journey__logo,
+  .journey__organization,
+  .journey__role,
+  .journey__period {
+    transition: none;
+  }
+}
+
+/* =========================================
+   JOURNEY — CLEAN EDITORIAL REFINEMENT
+========================================= */
+
+/* Remove the visible scroll box */
+.journey__scroll-box {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 10px 20px 5px;
+
+  /* Keep independent internal scrolling */
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 244, 238, 0.25) transparent;
+}
+
+.journey__scroll-box:hover {
+  border: none;
+}
+
+/* Make scrollbar subtle */
+.journey__scroll-box::-webkit-scrollbar {
+  width: 4px;
+}
+
+.journey__scroll-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.journey__scroll-box::-webkit-scrollbar-thumb {
+  background: rgba(243, 244, 238, 0.22);
+  border-radius: 10px;
+}
+
+.journey__scroll-box::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 244, 238, 0.55);
+}
+
+/* Remove the overly faded appearance */
+.journey__item {
+  opacity: 1;
+  border-bottom-color: transparent;
+}
+
+/* Institution name */
+.journey__organization {
+  color: rgba(243, 244, 238, 0.78);
+  font-weight: 600;
+  transition: color 0.28s ease;
+}
+
+/* Education / Experience title */
+.journey__role {
+  color: rgba(243, 244, 238, 0.72);
+  font-weight: 600;
+  transition:
+    color 0.28s ease,
+    text-shadow 0.28s ease;
+}
+
+/* Period */
+.journey__period {
+  color: rgba(243, 244, 238, 0.72);
+  font-weight: 400;
+  transition:
+    color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+/* Location and description */
+.journey__location {
+  color: rgba(243, 244, 238, 0.58);
+  transition: color 0.28s ease;
+}
+
+.journey__summary {
+  color: rgba(243, 244, 238, 0.62);
+  font-weight: 400;
+  transition: color 0.28s ease;
+}
+
+/* Additional details */
+.journey__highlights li {
+  color: rgba(243, 244, 238, 0.62);
+  font-weight: 400;
+  transition: color 0.28s ease;
+}
+
+/* Number marker in normal state */
+.journey__marker {
+  color: rgba(243, 244, 238, 0.72);
+  background: rgba(16, 19, 29, 0.75);
+  border-color: rgba(243, 244, 238, 0.2);
+}
+
+/* =========================================
+   HOVER — LIGHT UP THE SELECTED ENTRY
+========================================= */
+
+.journey__item:hover .journey__organization,
+.journey__item:focus-visible .journey__organization,
+.journey__item:hover .journey__role,
+.journey__item:focus-visible .journey__role {
+  color: #ffffff;
+}
+
+.journey__item:hover .journey__period,
+.journey__item:focus-visible .journey__period {
+  color: #ffffff;
+  border-color: rgba(243, 244, 238, 0.38);
+}
+
+.journey__item:hover .journey__location,
+.journey__item:focus-visible .journey__location,
+.journey__item:hover .journey__summary,
+.journey__item:focus-visible .journey__summary,
+.journey__item:hover .journey__highlights li,
+.journey__item:focus-visible .journey__highlights li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.journey__item:hover .journey__marker,
+.journey__item:focus-visible .journey__marker {
+  color: #10131d;
+  background: #ffffff;
+  border-color: #ffffff;
+
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.07),
+    0 0 20px rgba(255, 255, 255, 0.16);
+}
+
+.journey__item:hover .journey__logo,
+.journey__item:focus-visible .journey__logo {
+  border-color: rgba(243, 244, 238, 0.35);
+  color: #ffffff;
+}
+
+.journey__item:hover .journey__highlights li::before,
+.journey__item:focus-visible .journey__highlights li::before {
+  opacity: 1;
+  background: #ffffff;
+}

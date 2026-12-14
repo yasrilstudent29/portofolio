@@ -1,0 +1,49 @@
+/* ==============================
+   PORTFOLIO BACKGROUND SHELL
+============================== */
+
+.portfolio-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: #050505;
+}
+
+.portfolio-shell__content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* ==============================
+   SECTION BACKGROUNDS
+   Reveal the shared animated background
+============================== */
+
+.portfolio-shell .about,
+.portfolio-shell .projects,
+.portfolio-shell .skills,
+.portfolio-shell .journey,
+.portfolio-shell .certificates,
+.portfolio-shell .contact {
+  background-color: transparent !important;
+}
+
+/* Remove the previous static SVG pattern in About */
+
+.portfolio-shell .about__topo {
+  display: none;
+}
+
+/* Keep section dividers from covering the pattern */
+
+.portfolio-shell .section-divider {
+  background-color: transparent;
+}
+
+/* Footer should also reveal the shared background */
+
+.portfolio-shell .footer,
+.portfolio-shell__content > footer {
+  background-color: transparent !important;
+}

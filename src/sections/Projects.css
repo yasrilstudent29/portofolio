@@ -1,0 +1,15 @@
+.projects {
+  background-color: var(--bg-elevated);
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.projects__empty {
+  border: 1px solid var(--border-hairline);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}

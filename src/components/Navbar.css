@@ -1,0 +1,265 @@
+/* =========================================
+   NAVBAR PIL MELAYANG
+   Pil putih di tengah atas, penanda biru meluncur ke tab aktif,
+   dan maskot kecil mengikuti di atasnya.
+========================================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+
+  display: flex;
+  justify-content: center;
+
+  /* Ruang untuk maskot di atas pil */
+  padding: 2.4rem 1rem 0;
+
+  /* Area kosong di kiri-kanan pil tidak menghalangi klik */
+  pointer-events: none;
+}
+
+.navbar__pill {
+  position: relative;
+
+  padding: 6px;
+
+  border: 1px solid rgba(24, 34, 48, 0.06);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 10px 30px rgba(10, 14, 22, 0.16),
+    0 2px 6px rgba(10, 14, 22, 0.08);
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+
+  pointer-events: auto;
+
+  transition:
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.navbar--scrolled .navbar__pill {
+  box-shadow:
+    0 16px 40px rgba(10, 14, 22, 0.28),
+    0 3px 10px rgba(10, 14, 22, 0.12);
+}
+
+.navbar__list {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.navbar__item {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Link ---------- */
+
+.navbar__link {
+  position: relative;
+
+  display: block;
+
+  padding: 0.7rem clamp(0.9rem, 1.6vw, 1.55rem);
+
+  border-radius: 999px;
+
+  color: #1b2230;
+
+  font-family: "Poppins", var(--font-display), sans-serif;
+  font-size: clamp(0.82rem, 1vw, 0.98rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease 0.1s,
+    background-color 0.3s ease;
+}
+
+/* Hover pada tab yang belum aktif: sorotan biru muda */
+.navbar__link:hover:not(.navbar__link--active) {
+  background-color: rgba(47, 98, 234, 0.14);
+  color: #2458d8;
+}
+
+.navbar__link--active {
+  color: #ffffff;
+}
+
+.navbar__link:focus-visible {
+  outline: 3px solid rgba(47, 98, 234, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- Penanda biru yang meluncur ---------- */
+
+.navbar__indicator {
+  position: absolute;
+  z-index: 1;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: var(--ind-w, 0);
+
+  border-radius: 999px;
+
+  background: #2f62ea;
+
+  box-shadow: 0 6px 16px rgba(47, 98, 234, 0.35);
+
+  transform: translateX(var(--ind-x, 0));
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.navbar__list--ready .navbar__indicator {
+  opacity: 1;
+
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.3, 0.5, 1),
+    width 0.35s cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity 0.3s ease;
+}
+
+/* ---------- Maskot ---------- */
+
+.navbar__mascot {
+  position: absolute;
+  z-index: 3;
+
+  top: -40px;
+  left: 0;
+
+  width: 44px;
+
+  /* Titik tengah maskot = tengah tab aktif */
+  transform: translateX(calc(var(--ind-x, 0px) + var(--ind-w, 0px) / 2 - 22px));
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.navbar__list--ready .navbar__mascot {
+  opacity: 1;
+
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.5, 1),
+    opacity 0.3s ease;
+}
+
+.navbar__mascot-bob {
+  display: block;
+
+  animation: navbar-mascot-bob 3.2s ease-in-out infinite;
+}
+
+.navbar__mascot-svg {
+  display: block;
+
+  filter: drop-shadow(0 4px 8px rgba(10, 14, 22, 0.22));
+  overflow: visible;
+}
+
+.navbar__mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: navbar-mascot-blink 4.5s ease-in-out infinite;
+}
+
+@keyframes navbar-mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes navbar-mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 520px) {
+  .navbar {
+    padding-top: 2.2rem;
+  }
+
+  .navbar__pill {
+    padding: 4px;
+  }
+
+  .navbar__link {
+    padding: 0.62rem 0.72rem;
+
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar__link {
+    padding: 0.58rem 0.5rem;
+
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .navbar__link {
+    padding: 0.55rem 0.4rem;
+
+    font-size: 0.6rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__mascot-bob,
+  .navbar__mascot-eye {
+    animation: none;
+  }
+
+  .navbar__list--ready .navbar__indicator,
+  .navbar__list--ready .navbar__mascot,
+  .navbar__link,
+  .navbar__pill {
+    transition: none;
+  }
+}

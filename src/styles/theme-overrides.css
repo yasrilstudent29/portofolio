@@ -1,0 +1,20 @@
+/* ===== Performa: pola background section putih ===== */
+.portfolio-shell .showcase::before,
+.portfolio-shell .contact--light::before {
+  opacity: 1;
+  background-image:
+    repeating-radial-gradient(
+      ellipse 70% 55% at 18% 24%,
+      transparent 0 32px,
+      rgba(47, 56, 68, 0.0672) 33px 34px,
+      transparent 35px 56px
+    ),
+    repeating-radial-gradient(
+      ellipse 65% 55% at 85% 72%,
+      transparent 0 40px,
+      rgba(47, 56, 68, 0.049) 41px 42px,
+      transparent 43px 68px
+    );
+  transform: translateZ(0);
+  contain: strict;
+}

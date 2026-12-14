@@ -1,0 +1,114 @@
+.skills {
+  background-color: var(--bg-deep);
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 720px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .skills__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.skills__group {
+  padding: clamp(1.75rem, 3.2vw, 2.5rem);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: background-color var(--transition-base);
+}
+
+@media (min-width: 720px) {
+  .skills__group {
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .skills__group:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+@media (min-width: 1120px) {
+  .skills__group:nth-child(2n) {
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .skills__group:nth-child(4n) {
+    border-right: none;
+  }
+}
+
+.skills__group:hover {
+  background-color: rgba(243, 244, 238, 0.02);
+}
+
+.skills__group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.skills__group-index {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--accent-sage);
+}
+
+.skills__group-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.skills__group-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.skills__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.skills__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.skills__group:hover .skills__item {
+  color: var(--text-primary);
+}
+
+.skills__marker {
+  width: 5px;
+  height: 5px;
+  background-color: var(--accent-sage);
+  opacity: 0.6;
+  flex-shrink: 0;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.skills__item:hover .skills__marker {
+  opacity: 1;
+  transform: scale(1.25);
+}

@@ -1,0 +1,600 @@
+/* =========================================
+   PORTFOLIO ARCHIVE
+   Semua transform (flap folder & kartu) dikendalikan GSAP.
+   CSS di sini TIDAK boleh menambah transform / perspective /
+   transition: transform pada elemen yang dianimasikan.
+========================================= */
+
+.archive {
+  position: relative;
+  isolation: isolate;
+
+  min-height: auto;
+
+  display: flex;
+  align-items: flex-start;
+
+  padding-top: 2.5rem;
+  padding-bottom: 7rem;
+
+  overflow: visible;
+
+  background: transparent !important;
+  color: #f3f4ee;
+}
+
+.archive__container {
+  position: relative;
+  z-index: 1;
+
+  /* Ukuran mengikuti lebar layar (proporsi sama dengan desain referensi:
+     container = 80% lebar layar). Ubah 80vw untuk membesar / mengecilkan
+     ketiga folder beserta isinya sekaligus. */
+  width: min(80vw, 1536px);
+  margin-inline: auto;
+}
+
+/* =========================================
+   THREE FOLDER LAYOUT
+========================================= */
+
+.archive__folders {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: clamp(22px, 2.5vw, 48px);
+
+  align-items: center;
+}
+
+.archive__folder {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  /* Proporsi sama seperti desain referensi */
+  aspect-ratio: 480 / 383;
+
+  overflow: visible;
+
+  outline: none;
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Folder yang sedang di-hover / dibuka berada di atas folder lain,
+   supaya kartunya tidak tertutup folder di sebelahnya. */
+.archive__folder--hovered {
+  z-index: 4;
+}
+
+.archive__folder--active {
+  z-index: 5;
+}
+
+.archive__folder:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 8px;
+  border-radius: 26px;
+}
+
+/* Wadah seni folder. Tidak ada transform / perspective di sini. */
+.archive__folder-art {
+  position: absolute;
+  inset: 0;
+}
+
+/* =========================================
+   BACK FOLDER SHAPE
+========================================= */
+
+.archive__folder-back {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+.archive__folder-back svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* =========================================
+   PREVIEW STACK
+========================================= */
+
+.archive__preview-stack {
+  position: absolute;
+
+  top: 32%;
+  left: 10%;
+  right: 10%;
+  bottom: 13%;
+
+  z-index: 3;
+
+  overflow: visible;
+}
+
+/* Setiap screenshot / sertifikat */
+.archive__preview-card {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  /* Tampilan kartu ada di .archive__preview-face, supaya area
+     hover tetap stabil ketika isi kartu mengambang naik. */
+
+  /* Posisi awal = tertutup. GSAP mengambil alih setelahnya. */
+  transform: translate3d(0, 0, 0) scale(0.96);
+  transform-origin: 50% 100%;
+
+  opacity: 0.78;
+
+  text-decoration: none;
+
+  will-change: transform, opacity;
+
+  cursor: default;
+}
+
+.archive__preview-card[href] {
+  cursor: pointer;
+}
+
+/* Kartu hanya bisa disentuh ketika foldernya terbuka.
+   Saat tertutup, klik di area kartu ikut membuka folder. */
+.archive__folder:not(.archive__folder--active) .archive__preview-card {
+  pointer-events: none;
+}
+
+.archive__preview-card:focus-visible {
+  outline: none;
+}
+
+/* Wajah kartu: bagian yang terlihat dan "mengambang" (digerakkan GSAP) */
+.archive__preview-face {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 13px;
+
+  background: #151a26;
+
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  transform-origin: 50% 100%;
+
+  will-change: transform;
+
+  /* Jangan transisikan transform: bentrok dengan GSAP. */
+  transition:
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Screenshot project dan gambar sertifikat */
+.archive__preview-face > img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top center;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.3s ease;
+}
+
+/* Kartu yang sedang disorot: lebih terang & bayangan lebih dalam */
+.archive__preview-card:hover > .archive__preview-face,
+.archive__preview-card:focus-visible > .archive__preview-face {
+  filter: brightness(1.14);
+
+  border-color: rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.38),
+    0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+.archive__preview-card:hover > .archive__preview-face > img {
+  transform: scale(1.045);
+}
+
+/* Nomor item */
+.archive__preview-number {
+  position: absolute;
+
+  top: 10px;
+  left: 10px;
+
+  padding: 4px 7px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+
+  background: rgba(8, 11, 18, 0.76);
+  color: #ffffff;
+
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+/* Petunjuk link eksternal */
+.archive__preview-external {
+  position: absolute;
+
+  right: 10px;
+  bottom: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+
+  background: rgba(8, 11, 18, 0.78);
+  color: #ffffff;
+
+  opacity: 0;
+
+  transform: translateY(5px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.archive__preview-card:hover .archive__preview-external,
+.archive__preview-card:focus-visible .archive__preview-external {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Label placeholder */
+.archive__preview-sample {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  padding: 4px 7px;
+
+  border: 1px solid rgba(195, 214, 166, 0.35);
+  border-radius: 5px;
+
+  background: rgba(8, 11, 18, 0.8);
+  color: #c3d6a6;
+
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.archive__preview-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* =========================================
+   EMPTY PREVIEW CARDS
+========================================= */
+
+.archive__preview-card--empty {
+  display: block;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 13px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+
+  background: linear-gradient(145deg, #f1f0e9, #c9cdd2);
+
+  color: #343a43;
+
+  pointer-events: none;
+}
+
+.archive__empty-sheet {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.8rem;
+
+  width: 100%;
+  height: 100%;
+
+  color: #657080;
+
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+}
+
+.archive__empty-sheet-line {
+  display: block;
+
+  width: 65%;
+  height: 4px;
+
+  border-radius: 4px;
+
+  background: rgba(52, 58, 67, 0.13);
+}
+
+.archive__empty-sheet-line.short {
+  width: 42%;
+}
+
+/* =========================================
+   FOLDER FRONT — GLASS FLAP
+   Berengsel di sisi bawah; GSAP memutar rotationX
+   sehingga sisi atas maju seperti folder dibuka.
+========================================= */
+
+.archive__folder-front {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 20;
+
+  height: 71%;
+
+  overflow: visible;
+
+  transform-origin: 50% 100%;
+
+  pointer-events: auto;
+
+  will-change: transform;
+
+  /* Hanya filter yang ditransisikan, bukan transform. */
+  transition: filter 0.35s ease;
+}
+
+.archive__folder-front > svg {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  pointer-events: none;
+
+  filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.26));
+}
+
+.archive__folder--hovered:not(.archive__folder--active) .archive__folder-front {
+  filter: brightness(1.07);
+}
+
+.archive__folder--active .archive__folder-front {
+  filter: brightness(1.1);
+}
+
+/* =========================================
+   FOLDER INFORMATION
+========================================= */
+
+.archive__folder-meta {
+  position: absolute;
+
+  left: 8%;
+  bottom: 10%;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  pointer-events: none;
+}
+
+.archive__folder-count {
+  color: #ffffff;
+
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 3.65rem);
+  font-weight: 700;
+
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.archive__folder-title {
+  margin-top: 0.32rem;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.8rem, 0.94vw, 1.12rem);
+  font-weight: 600;
+
+  line-height: 1.3;
+}
+
+/* Tombol tiga titik */
+.archive__folder-action {
+  position: absolute;
+
+  right: 6%;
+  bottom: 9%;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  width: clamp(44px, 4.05vw, 78px);
+  height: clamp(44px, 4.05vw, 78px);
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: clamp(14px, 1.1vw, 21px);
+
+  background: rgba(255, 255, 255, 0.075);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 5px 18px rgba(0, 0, 0, 0.2);
+
+  pointer-events: none;
+}
+
+.archive__folder-action span {
+  width: 7px;
+  height: 7px;
+
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .archive__container {
+    width: calc(100% - 44px);
+  }
+
+  .archive__folders {
+    gap: 20px;
+  }
+
+  .archive__folder-count {
+    font-size: 2.6rem;
+  }
+
+  .archive__folder-action {
+    width: 51px;
+    height: 51px;
+    border-radius: 16px;
+  }
+
+  .archive__preview-card--empty,
+  .archive__preview-face {
+    border-radius: 10px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .archive {
+    min-height: auto;
+
+    padding-top: 7rem;
+    padding-bottom: 6rem;
+  }
+
+  .archive__container {
+    width: calc(100% - 40px);
+  }
+
+  .archive__folders {
+    grid-template-columns: minmax(0, 1fr);
+
+    /* Ruang untuk kartu yang naik dari folder yang terbuka */
+    gap: 7rem;
+  }
+
+  .archive__folder {
+    width: 100%;
+    max-width: 470px;
+
+    margin-inline: auto;
+  }
+
+  .archive__folder-count {
+    font-size: 3rem;
+  }
+
+  .archive__folder-title {
+    font-size: 1rem;
+  }
+
+  .archive__folder-action {
+    width: 59px;
+    height: 59px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .archive__folder-front,
+  .archive__preview-card,
+  .archive__preview-card img {
+    transition: none !important;
+  }
+}

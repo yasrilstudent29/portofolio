@@ -1,0 +1,207 @@
+/* =========================================
+   PHOTO TUNNEL
+   Dirender DI DALAM section .showcase, jadi latar dan pola topografinya
+   memakai milik showcase (menyatu, tanpa garis sambungan).
+========================================= */
+
+.tunnel {
+  position: relative;
+
+  /* z-index 0 < slider kartu (z-index 1): foto muncul dari BELAKANG
+     kartu, bukan terpotong oleh garis. */
+  z-index: 0;
+  isolation: isolate;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+
+  /* Tidak ada overflow hidden: tidak ada yang memotong foto.
+     Tepi kiri-kanan sudah dipotong oleh .showcase. */
+  overflow: visible;
+
+  background: transparent;
+}
+
+/* Panggung 3D. Kedalaman diatur GSAP lewat translateZ. */
+.tunnel__stage {
+  --px: 0;
+  --py: 0;
+  /* Posisi vertikal titik asal (0 - 100, % tinggi section).
+     Diatur oleh PhotoTunnel.tsx mengikuti bagian section yang terlihat. */
+  --oy: 50;
+
+  position: absolute;
+  inset: 0;
+
+  /* Nilai ini harus sama dengan PERSPECTIVE di PhotoTunnel.tsx */
+  perspective: 1000px;
+  perspective-origin: calc(50% + var(--px) * 1%)
+    calc(var(--oy) * 1% + var(--py) * 1%);
+}
+
+/* ---------- Titik tengah (tempat foto muncul) ---------- */
+
+.tunnel__origin {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  /* Sama dengan perspective-origin, jadi ikut bergeser bersama parallax */
+  left: calc(50% + var(--px) * 1%);
+  top: calc(var(--oy) * 1% + var(--py) * 1%);
+
+  width: 0;
+  height: 0;
+
+  /* Disembunyikan dulu, ditampilkan oleh GSAP */
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.tunnel__origin-dot,
+.tunnel__origin-ring {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.tunnel__origin-dot {
+  width: 14px;
+  height: 14px;
+
+  background: #2f62ea;
+
+  box-shadow:
+    0 0 0 5px rgba(47, 98, 234, 0.16),
+    0 0 26px 6px rgba(47, 98, 234, 0.45);
+}
+
+/* Cincin yang melebar pelan dari titik */
+.tunnel__origin-ring {
+  width: 14px;
+  height: 14px;
+
+  border: 1.5px solid rgba(47, 98, 234, 0.55);
+
+  animation: tunnel-origin-pulse 2.4s ease-out infinite;
+}
+
+@keyframes tunnel-origin-pulse {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(5.5);
+  }
+}
+
+/* ---------- Foto ---------- */
+
+.tunnel__photo {
+  --k: 1;
+
+  position: absolute;
+
+  width: clamp(110px, calc(var(--w) * var(--k) * 1vw), 420px);
+
+  will-change: transform, opacity;
+
+  pointer-events: none;
+}
+
+.tunnel__float {
+  will-change: transform;
+}
+
+.tunnel__card {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: clamp(12px, 1.2vw, 20px);
+
+  background: #e4e8ec;
+
+  box-shadow:
+    0 22px 50px rgba(27, 36, 49, 0.2),
+    0 4px 12px rgba(27, 36, 49, 0.1);
+
+  backface-visibility: hidden;
+}
+
+.tunnel__card > img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Kotak pengganti jika file foto belum ada */
+.tunnel__placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  color: rgba(47, 56, 68, 0.45);
+
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.4rem, 3vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(50, 101, 233, 0.14),
+      transparent 65%
+    ),
+    #e9edf1;
+}
+
+.tunnel__card.is-missing > img {
+  display: none;
+}
+
+.tunnel__card.is-missing .tunnel__placeholder {
+  display: flex;
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 700px) {
+  .tunnel__photo {
+    --k: 2.3;
+  }
+}
+
+/* ---------- Reduced motion: tampil statis ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tunnel__photo,
+  .tunnel__float {
+    will-change: auto;
+  }
+
+  .tunnel__origin {
+    display: none;
+  }
+}

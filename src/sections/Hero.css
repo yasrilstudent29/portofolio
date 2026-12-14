@@ -1,0 +1,315 @@
+.hero {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-deep);
+  overflow-x: clip;
+}
+
+.hero__stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+}
+
+/* Layer 1: Sky background */
+.hero__sky {
+  position: absolute;
+  inset: -6% -4%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__sky-tint {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-deep);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Shared World Wrapper for Stage 4 (Typography + Mountain + Ground + Figure travel together) */
+.hero__world {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Layer 2: Mountain landscape (outer positioning + inner animation wrapper) */
+.hero__pos--mountains {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 10%;
+  height: 68%;
+  z-index: 2;
+}
+
+.hero__anim--mountains {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Layer 3: Main Portfolio Typography (positioned behind the human figure) */
+.hero__pos--typography {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(19%, 23svh, 29%);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+.hero__anim--typography {
+  width: 100%;
+  max-width: var(--container-max);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 0.95vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-sage);
+  margin-bottom: clamp(0.5rem, 1.2vw, 1rem);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 15.8vw, 14.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  user-select: none;
+  text-shadow: 0 18px 60px rgba(8, 11, 18, 0.45);
+}
+
+.hero__subtitle {
+  margin-top: clamp(0.75rem, 1.5vw, 1.35rem);
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: rgba(243, 244, 238, 0.78);
+}
+
+/* Layer 4: Ground / Terrain (below figure z-index so it never covers the body) */
+.hero__pos--ground {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -2%;
+  height: clamp(180px, 31svh, 310px);
+  z-index: 4;
+}
+
+.hero__anim--ground {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Layer 5: Human Figure (overlaps Layer 3 typography, boots planted on Layer 4 plateau) */
+.hero__pos--figure {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(12.5%, 16.5svh, 19.5%);
+  transform: translateX(-50%);
+  width: clamp(135px, 16vw, 225px);
+  height: clamp(270px, 43svh, 450px);
+  z-index: 5;
+}
+
+.hero__anim--figure {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Layer 6: Foreground Trees & Vegetation */
+.hero__foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero__fg-side {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: clamp(190px, 38vw, 560px);
+  will-change: transform, opacity;
+}
+
+.hero__fg-side--left {
+  left: -3%;
+  transform-origin: left center;
+}
+
+.hero__fg-side--right {
+  right: -3%;
+  transform-origin: right center;
+}
+
+/* Initial Load HUD (visible before scrolling, exits in Stage 1) */
+.hero__hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.5rem, 4svh, 2.75rem);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__hud-role {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(243, 244, 238, 0.78);
+}
+
+.hero__scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent-sage);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, var(--accent-sage) 0%, transparent 100%);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.75);
+    transform-origin: top;
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* Seamless atmospheric bottom transition into #about */
+.hero__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(80px, 16svh, 170px);
+  z-index: 8;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 18, 0) 0%,
+    rgba(8, 11, 18, 0.68) 65%,
+    var(--bg-deep) 100%
+  );
+  pointer-events: none;
+}
+
+/* Tablet & Mobile Composition Tuning */
+@media (max-width: 900px) {
+  .hero__pos--mountains {
+    bottom: 12%;
+    height: 60%;
+  }
+
+  .hero__pos--typography {
+    top: clamp(22%, 25svh, 31%);
+  }
+
+  .hero__title {
+    font-size: clamp(3.3rem, 17.5vw, 7.5rem);
+  }
+
+  .hero__pos--figure {
+    bottom: clamp(13%, 15.5svh, 18%);
+    width: clamp(118px, 24vw, 170px);
+    height: clamp(235px, 38svh, 340px);
+  }
+
+  .hero__fg-side {
+    width: clamp(130px, 34vw, 280px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__pos--typography {
+    top: 25%;
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 18.5vw, 5.2rem);
+    letter-spacing: -0.04em;
+  }
+
+  .hero__subtitle {
+    font-size: 0.8rem;
+    max-width: 30ch;
+    margin-inline: auto;
+  }
+
+  .hero__pos--figure {
+    bottom: 13.5%;
+    width: 112px;
+    height: 224px;
+  }
+
+  .hero__pos--ground {
+    height: 25svh;
+    min-height: 155px;
+  }
+
+  .hero__fg-side {
+    width: 34vw;
+  }
+}
+
+/* Reduced motion static state */
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-line {
+    animation: none;
+  }
+}

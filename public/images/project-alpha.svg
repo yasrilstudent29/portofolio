@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1200" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E131D" />
+      <stop offset="55%" stop-color="#0B0F17" />
+      <stop offset="100%" stop-color="#080B12" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.72" cy="0.28" r="0.6">
+      <stop offset="0%" stop-color="#C3D6A6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bgA)" />
+  <rect width="1200" height="760" fill="url(#glowA)" />
+  <!-- Architectural grid -->
+  <g stroke="#F3F4EE" stroke-opacity="0.06" stroke-width="1">
+    <line x1="160" y1="80" x2="160" y2="680" />
+    <line x1="420" y1="80" x2="420" y2="680" />
+    <line x1="680" y1="80" x2="680" y2="680" />
+    <line x1="940" y1="80" x2="940" y2="680" />
+    <line x1="100" y1="180" x2="1100" y2="180" />
+    <line x1="100" y1="380" x2="1100" y2="380" />
+    <line x1="100" y1="580" x2="1100" y2="580" />
+  </g>
+  <!-- Editorial modular layout blocks -->
+  <rect x="160" y="180" width="520" height="400" stroke="#F3F4EE" stroke-opacity="0.16" stroke-width="1.2" fill="#121825" fill-opacity="0.65" />
+  <rect x="200" y="220" width="220" height="14" fill="#C3D6A6" fill-opacity="0.7" />
+  <rect x="200" y="254" width="380" height="2" fill="#F3F4EE" fill-opacity="0.22" />
+  <rect x="200" y="274" width="320" height="2" fill="#F3F4EE" fill-opacity="0.14" />
+  <rect x="200" y="330" width="440" height="210" stroke="#C3D6A6" stroke-opacity="0.35" stroke-width="1" fill="#0B0F17" />
+  <path d="M200 500 L310 420 L405 465 L520 370 L640 480 L640 540 L200 540 Z" fill="#18222F" />
+  <path d="M200 500 L310 420 L405 465 L520 370 L640 480" stroke="#C3D6A6" stroke-opacity="0.65" stroke-width="1.5" />
+  <!-- Right index column -->
+  <rect x="720" y="180" width="320" height="180" stroke="#F3F4EE" stroke-opacity="0.12" stroke-width="1" fill="#0C111B" />
+  <line x1="752" y1="230" x2="960" y2="230" stroke="#F3F4EE" stroke-opacity="0.35" stroke-width="1.5" />
+  <line x1="752" y1="262" x2="890" y2="262" stroke="#92999A" stroke-opacity="0.4" stroke-width="1" />
+  <line x1="752" y1="292" x2="930" y2="292" stroke="#92999A" stroke-opacity="0.25" stroke-width="1" />
+  <rect x="720" y="390" width="320" height="190" stroke="#F3F4EE" stroke-opacity="0.12" stroke-width="1" fill="#0C111B" />
+  <circle cx="880" cy="485" r="54" stroke="#C3D6A6" stroke-opacity="0.45" stroke-width="1" />
+  <circle cx="880" cy="485" r="24" stroke="#F3F4EE" stroke-opacity="0.3" stroke-width="1" />
+  <line x1="880" y1="415" x2="880" y2="555" stroke="#F3F4EE" stroke-opacity="0.14" />
+  <line x1="810" y1="485" x2="950" y2="485" stroke="#F3F4EE" stroke-opacity="0.14" />
+</svg>

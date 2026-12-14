@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1018" />
+      <stop offset="100%" stop-color="#080B12" />
+    </linearGradient>
+    <radialGradient id="glowB" cx="0.35" cy="0.55" r="0.55">
+      <stop offset="0%" stop-color="#C3D6A6" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bgB)" />
+  <rect width="1200" height="760" fill="url(#glowB)" />
+  <!-- Topographic contour curves -->
+  <g stroke="#C3D6A6" stroke-opacity="0.22" stroke-width="1.2">
+    <path d="M-40 540 C 180 430, 340 620, 560 470 C 780 320, 960 460, 1240 310" />
+    <path d="M-40 490 C 190 380, 360 560, 575 415 C 790 270, 975 405, 1240 260" stroke-opacity="0.17" />
+    <path d="M-40 440 C 200 330, 380 500, 590 360 C 800 220, 990 350, 1240 210" stroke-opacity="0.13" />
+    <path d="M-40 590 C 170 480, 320 680, 545 525 C 770 370, 945 515, 1240 360" stroke-opacity="0.15" />
+    <path d="M-40 640 C 160 530, 300 730, 530 580 C 760 430, 930 570, 1240 410" stroke-opacity="0.1" />
+  </g>
+  <!-- Precision crosshair & editorial frame -->
+  <rect x="260" y="150" width="680" height="460" stroke="#F3F4EE" stroke-opacity="0.14" stroke-width="1" />
+  <line x1="260" y1="220" x2="940" y2="220" stroke="#F3F4EE" stroke-opacity="0.1" />
+  <circle cx="600" cy="415" r="120" stroke="#F3F4EE" stroke-opacity="0.22" stroke-width="1" />
+  <circle cx="600" cy="415" r="68" stroke="#C3D6A6" stroke-opacity="0.55" stroke-width="1.4" />
+  <circle cx="600" cy="415" r="5" fill="#C3D6A6" />
+  <line x1="440" y1="415" x2="760" y2="415" stroke="#F3F4EE" stroke-opacity="0.16" stroke-dasharray="4 6" />
+  <line x1="600" y1="260" x2="600" y2="570" stroke="#F3F4EE" stroke-opacity="0.16" stroke-dasharray="4 6" />
+  <rect x="295" y="178" width="96" height="10" fill="#F3F4EE" fill-opacity="0.5" />
+  <rect x="820" y="178" width="84" height="10" fill="#C3D6A6" fill-opacity="0.55" />
+</svg>

@@ -1,0 +1,679 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+
+.about {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+
+  padding-top: clamp(9rem, 16vh, 12rem);
+  padding-bottom: clamp(5rem, 9vh, 8rem);
+
+  background: transparent !important;
+  color: #f3f4ee;
+  overflow: hidden;
+}
+
+/* ==============================
+   CENTERED ABOUT HEADING
+============================== */
+
+.about__heading {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  padding-inline: var(--gutter, 5vw);
+
+  margin-inline: auto;
+  margin-bottom: clamp(11rem, 35vh, 20rem);
+
+  text-align: center;
+}
+
+.about__heading h2 {
+  margin: 0;
+
+  color: #f4f3ff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(3.5rem, 6.4vw, 7rem);
+  font-weight: 800;
+
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+/* ==============================
+   THREE-COLUMN INTRODUCTION
+============================== */
+
+.about__grid {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(280px, 0.96fr)
+    minmax(0, 0.91fr);
+
+  grid-template-areas: "identity portrait intro";
+
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.5rem);
+
+  width: min(1500px, calc(100% - 8vw));
+  max-width: 1500px;
+
+  margin-inline: auto;
+}
+
+/* ==============================
+   LEFT COLUMN — IDENTITY
+============================== */
+
+.about__identity {
+  position: relative;
+  z-index: 2;
+
+  grid-area: identity;
+
+  width: calc(100% + clamp(90px, 10vw, 160px));
+  margin-right: clamp(-160px, -10vw, -90px);
+
+  min-width: 0;
+  padding-bottom: 2rem;
+}
+
+.about__hello {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 0.2rem;
+
+  color: #3267ef;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(3.5rem, 6.1vw, 7rem);
+  font-weight: 800;
+
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.about__name {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: max-content;
+  max-width: none;
+
+  margin: 0;
+
+  color: #f7f7fa;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2.6rem, 4.1vw, 5.2rem);
+  font-weight: 800;
+
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+
+.about__name span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Personal information */
+
+.about__personal-info {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  margin-top: 1.2rem;
+}
+
+.about__role {
+  margin: 0;
+
+  color: #c3d6a6;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.about__meta {
+  margin: 0;
+
+  color: rgba(243, 244, 238, 0.65);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.about__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+
+  min-height: 64px;
+  padding: 0.95rem 1.55rem;
+
+  border: 1px solid #3267ef;
+  border-radius: 17px;
+
+  background: #3267ef;
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+  font-weight: 700;
+
+  line-height: 1;
+  text-decoration: none;
+
+  box-shadow: 0 8px 24px rgba(50, 103, 239, 0.12);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.about__button:hover {
+  border-color: #5484ff;
+  background: #5484ff;
+
+  box-shadow: 0 12px 30px rgba(50, 103, 239, 0.28);
+  transform: translateY(-3px);
+}
+
+.about__button:focus-visible {
+  outline: 3px solid rgba(195, 214, 166, 0.9);
+  outline-offset: 4px;
+}
+
+.about__button--cv {
+  margin-top: 2.1rem;
+}
+
+.about__button--projects {
+  margin-top: 2rem;
+}
+
+.about__code-icon {
+  font-family: monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ==============================
+   CENTER COLUMN — PORTRAIT
+============================== */
+
+.about__portrait-column {
+  position: relative;
+  z-index: 3;
+
+  grid-area: portrait;
+  min-width: 0;
+}
+
+.about__portrait {
+  position: relative;
+  z-index: 3;
+
+  width: calc(100% + clamp(2rem, 5vw, 5rem));
+
+  /* Increase portrait area */
+  height: clamp(560px, 78vh, 820px);
+
+  /* Keep the portrait centered */
+  margin-left: clamp(-4.5rem, -4vw, -1rem);
+
+  overflow: hidden;
+  isolation: isolate;
+
+  cursor: none;
+  touch-action: pan-y;
+
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.about__portrait:focus-visible {
+  outline: 2px solid #3267ef;
+  outline-offset: -3px;
+}
+
+/* ==============================
+   MAIN IMAGE — YASRIL
+============================== */
+
+.about__portrait-main {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  /* Larger image, shifted upward */
+  transform: translateY(-14px) scale(1.24);
+  transform-origin: center bottom;
+
+  user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* ==============================
+   REVEAL IMAGE — JOEY JORDISON
+============================== */
+
+.about__portrait-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  opacity: 0;
+
+  /* Smaller circular reveal area */
+  -webkit-mask-image: radial-gradient(
+    circle clamp(54px, 6vw, 88px) at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    #000 0%,
+    #000 58%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    circle clamp(54px, 6vw, 88px) at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    #000 0%,
+    #000 58%,
+    transparent 100%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.about__portrait--active .about__portrait-reveal {
+  opacity: 1;
+}
+
+.about__portrait-reveal img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  /* Must match the main portrait */
+  transform: translateY(-14px) scale(1.24);
+  transform-origin: center bottom;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ==============================
+   PORTRAIT BOTTOM FADE
+============================== */
+
+.about__portrait-fade {
+  position: absolute;
+  z-index: 3;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 24%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 8, 0),
+    rgba(5, 5, 8, 0.35) 45%,
+    rgba(5, 5, 8, 0.88) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* ==============================
+   SMALL CIRCULAR CURSOR
+============================== */
+
+.about__custom-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  z-index: 6;
+
+  /* Smaller cursor dot */
+  width: 10px;
+  height: 10px;
+
+  margin-left: -5px;
+  margin-top: -5px;
+
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+
+  background: #3267ef;
+
+  box-shadow:
+    0 0 0 3px rgba(50, 103, 239, 0.18),
+    0 2px 10px rgba(0, 0, 0, 0.4);
+
+  opacity: 0;
+
+  pointer-events: none;
+  will-change: transform;
+
+  transition: opacity 0.18s ease;
+}
+
+.about__portrait--active .about__custom-cursor {
+  opacity: 1;
+}
+
+/* ==============================
+   INTERACTION HINT
+============================== */
+
+.about__portrait-hint {
+  position: absolute;
+  z-index: 4;
+
+  left: 50%;
+  bottom: 1.4rem;
+
+  padding: 0.55rem 0.9rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+
+  background: rgba(8, 11, 18, 0.68);
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 500;
+
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+
+  opacity: 0.72;
+
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.about__portrait--active .about__portrait-hint {
+  opacity: 0;
+}
+
+.about__portrait-hint--mobile {
+  display: none;
+}
+
+/* ==============================
+   RIGHT COLUMN — BIOGRAPHY
+============================== */
+
+.about__introduction {
+  position: relative;
+  z-index: 3;
+
+  grid-area: intro;
+  min-width: 0;
+
+  padding-bottom: 1rem;
+}
+
+.about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.about__bio p {
+  margin: 0;
+
+  color: #c9cadb;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  font-weight: 400;
+
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+}
+
+.about__bio p + p {
+  color: rgba(201, 202, 219, 0.76);
+  font-size: clamp(0.9rem, 1.1vw, 1.08rem);
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1100px) {
+  .about__heading {
+    margin-bottom: clamp(8rem, 25vh, 14rem);
+  }
+
+  .about__grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(270px, 0.95fr);
+
+    grid-template-areas:
+      "identity portrait"
+      "intro intro";
+
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    row-gap: 2rem;
+  }
+
+  .about__identity {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .about__hello {
+    font-size: clamp(3.5rem, 7vw, 5.7rem);
+  }
+
+  .about__name {
+    font-size: clamp(2.7rem, 5vw, 4.2rem);
+  }
+
+  .about__name span {
+    white-space: normal;
+  }
+
+  .about__portrait {
+    width: 100%;
+    height: clamp(520px, 72vh, 700px);
+    margin-left: 0;
+  }
+
+  .about__portrait-main,
+  .about__portrait-reveal img {
+    transform: translateY(-10px) scale(1.17);
+  }
+
+  .about__introduction {
+    max-width: 760px;
+    margin-left: auto;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 680px) {
+  .about {
+    padding-top: 7.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .about__heading {
+    margin-bottom: 5rem;
+  }
+
+  .about__heading h2 {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+  }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      "identity"
+      "portrait"
+      "intro";
+
+    width: calc(100% - 2.5rem);
+    gap: 1.5rem;
+  }
+
+  .about__identity {
+    width: 100%;
+    margin-right: 0;
+    padding-bottom: 0;
+  }
+
+  .about__hello {
+    font-size: clamp(3.2rem, 13vw, 5rem);
+  }
+
+  .about__name {
+    font-size: clamp(2.6rem, 10vw, 4rem);
+  }
+
+  .about__name span {
+    white-space: normal;
+  }
+
+  .about__personal-info {
+    margin-top: 0.8rem;
+  }
+
+  .about__button {
+    min-height: 56px;
+    padding: 0.85rem 1.25rem;
+
+    border-radius: 14px;
+    font-size: 0.95rem;
+  }
+
+  .about__button--cv {
+    margin-top: 1.3rem;
+  }
+
+  .about__portrait-column {
+    width: 100%;
+  }
+
+  .about__portrait {
+    width: 100%;
+
+    height: min(145vw, 620px);
+    max-height: 620px;
+
+    margin: 0 auto;
+  }
+
+  .about__portrait-main,
+  .about__portrait-reveal img {
+    transform: translateY(-6px) scale(1.1);
+  }
+
+  .about__portrait-hint--desktop {
+    display: none;
+  }
+
+  .about__portrait-hint--mobile {
+    display: block;
+  }
+
+  .about__custom-cursor {
+    display: none;
+  }
+
+  .about__introduction {
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding-bottom: 1rem;
+  }
+
+  .about__bio p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about__bio p + p {
+    font-size: 0.94rem;
+  }
+
+  .about__button--projects {
+    margin-top: 1.5rem;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about__portrait-reveal,
+  .about__button,
+  .about__portrait-hint {
+    transition: none;
+  }
+}
+
